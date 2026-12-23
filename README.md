@@ -15,10 +15,10 @@ You'll fill in the "What it does" column in Part 1.
 
 | File | What it does |
 |---|---|
-| `index.html` | |
-| `styles.css` | |
-| `app.js` | |
-| `data.js` | |
+| `index.html` | Creates the structure of the webpage. |
+| `styles.css` | Controls the colors, fonts, and layout. |
+| `app.js` | Displays place cards and filters them by category. |
+| `data.js` | Stores the list of Chicago places and their details. |
 | `README.md` | This file! Your mission instructions |
 | `AGENTS.md` | Instructions for Codex on how to work with you |
 
