@@ -63,11 +63,19 @@ categoryFilter.addEventListener("change", function () {
   if (chosen === "All") {
     renderCards(places);
   } else {
-    const matches = places.filtr(function (place) {
+    const matches = places.filter(function (place) {
       return place.category === chosen;
     });
     renderCards(matches);
   }
+});
+
+// Pick one place from the full list.
+document.getElementById("surprise").addEventListener("click", function () {
+  const index = Math.floor(Math.random() * places.length);
+  categoryFilter.selectedIndex = -1; // Let the user choose All again.
+  renderCards([places[index]]);
+  resultCount.textContent = "Showing 1 place";
 });
 
 // ---------- 6. Start the app! ----------
