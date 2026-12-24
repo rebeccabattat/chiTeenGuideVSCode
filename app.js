@@ -5,6 +5,7 @@
 // Each one is looked up by its id="..." in index.html.
 const cardList = document.getElementById("card-list");
 const categoryFilter = document.getElementById("category-filter");
+const placeSearch = document.getElementById("place-search");
 const resultCount = document.getElementById("result-count");
 
 // ---------- 2. Build one card ----------
@@ -56,23 +57,25 @@ function buildCategoryOptions(allPlaces) {
   }
 }
 
-// ---------- 5. When the dropdown changes, filter the cards ----------
-categoryFilter.addEventListener("change", function () {
-  const chosen = categoryFilter.value;
+// ---------- 5. Filter the cards by name and category ----------
+function filterPlaces() {
+  const chosen = categoryFilter.value || "All";
+  const search = placeSearch.value.trim().toLowerCase();
 
-  if (chosen === "All") {
-    renderCards(places);
-  } else {
-    const matches = places.filter(function (place) {
-      return place.category === chosen;
-    });
-    renderCards(matches);
-  }
-});
+  const matches = places.filter(function (place) {
+    const matchesCategory = chosen === "All" || place.category === chosen;
+    return matchesCategory && place.name.toLowerCase().includes(search);
+  });
+  renderCards(matches);
+}
+
+placeSearch.addEventListener("input", filterPlaces);
+categoryFilter.addEventListener("change", filterPlaces);
 
 // Pick one place from the full list.
 document.getElementById("surprise").addEventListener("click", function () {
   const index = Math.floor(Math.random() * places.length);
+  placeSearch.value = "";
   categoryFilter.selectedIndex = -1; // Let the user choose All again.
   renderCards([places[index]]);
   resultCount.textContent = "Showing 1 place";
