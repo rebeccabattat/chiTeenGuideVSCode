@@ -1,13 +1,14 @@
 /* styles.css: how the page looks.
-   Colors are borrowed from the Chicago flag: light blue and red. */
+   Dark theme with purple and lavender accents. */
 
 :root {
-  --chi-blue: #41b6e6;
-  --chi-light-blue: #e8f6fc;
-  --chi-red: #e4002b;
-  --text: #1f2933;
-  --muted: #5f6b76;
-  --card-bg: #ffffff;
+  --chi-blue: #8450dc;
+  --chi-light-blue: #100f16;
+  --chi-red: #d3a4ff;
+  --text: #ffffff;
+  --muted: #c1bbd1;
+  --card-bg: #23212d;
+  color-scheme: dark;
 }
 
 * {
@@ -24,7 +25,7 @@ body {
 /* ---------- Header ---------- */
 
 .site-header {
-  background: white;
+  background: var(--card-bg);
   text-align: center;
   padding: 2rem 1rem 1.5rem;
   border-top: 12px solid var(--chi-blue);
@@ -73,7 +74,8 @@ select {
   padding: 0.4rem 0.6rem;
   border-radius: 8px;
   border: 2px solid var(--chi-blue);
-  background: white;
+  background: var(--card-bg);
+  color: var(--text);
 }
 
 .result-count {
