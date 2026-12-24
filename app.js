@@ -5,6 +5,7 @@
 // Each one is looked up by its id="..." in index.html.
 const cardList = document.getElementById("card-list");
 const categoryFilter = document.getElementById("category-filter");
+const neighborhoodFilter = document.getElementById("neighborhood-filter");
 const placeSearch = document.getElementById("place-search");
 const resultCount = document.getElementById("result-count");
 
@@ -57,25 +58,46 @@ function buildCategoryOptions(allPlaces) {
   }
 }
 
-// ---------- 5. Filter the cards by name and category ----------
+// Add each neighborhood once, in alphabetical order.
+function buildNeighborhoodOptions(allPlaces) {
+  const neighborhoods = [];
+  for (const place of allPlaces) {
+    if (!neighborhoods.includes(place.neighborhood)) {
+      neighborhoods.push(place.neighborhood);
+    }
+  }
+
+  for (const neighborhood of neighborhoods.sort()) {
+    const option = document.createElement("option");
+    option.value = neighborhood;
+    option.textContent = neighborhood;
+    neighborhoodFilter.appendChild(option);
+  }
+}
+
+// ---------- 5. Filter the cards by name, category, and neighborhood ----------
 function filterPlaces() {
   const chosen = categoryFilter.value || "All";
+  const neighborhood = neighborhoodFilter.value;
   const search = placeSearch.value.trim().toLowerCase();
 
   const matches = places.filter(function (place) {
     const matchesCategory = chosen === "All" || place.category === chosen;
-    return matchesCategory && place.name.toLowerCase().includes(search);
+    const matchesNeighborhood = neighborhood === "All" || place.neighborhood === neighborhood;
+    return matchesCategory && matchesNeighborhood && place.name.toLowerCase().includes(search);
   });
   renderCards(matches);
 }
 
 placeSearch.addEventListener("input", filterPlaces);
 categoryFilter.addEventListener("change", filterPlaces);
+neighborhoodFilter.addEventListener("change", filterPlaces);
 
 // Pick one place from the full list.
 document.getElementById("surprise").addEventListener("click", function () {
   const index = Math.floor(Math.random() * places.length);
   placeSearch.value = "";
+  neighborhoodFilter.value = "All";
   categoryFilter.selectedIndex = -1; // Let the user choose All again.
   renderCards([places[index]]);
   resultCount.textContent = "Showing 1 place";
@@ -83,4 +105,5 @@ document.getElementById("surprise").addEventListener("click", function () {
 
 // ---------- 6. Start the app! ----------
 buildCategoryOptions(places);
+buildNeighborhoodOptions(places);
 renderCards(places);
